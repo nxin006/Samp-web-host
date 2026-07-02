@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HELLSGATE Premium RP</title>
+    <!-- Modern Web Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --red-main: #C4001D;
+            --red-glow: rgba(196, 0, 29, 0.6);
+            --bg-dark: rgba(12, 12, 12, 0.92);
+            --bg-input: rgba(20, 20, 20, 0.8);
+            --text-main: #ffffff;
+            --text-dim: #999999;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            color: var(--text-main);
+            /* Dark background - Replace URL with your server's background image */
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.8)), url('https://i.imgur.com/8Q5Y152.jpg') center/cover no-repeat;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .fade-out { animation: fadeOutAnim 1s ease forwards; }
+        .fade-in { animation: fadeInAnim 1s ease forwards; display: flex !important; }
+
+        @keyframes fadeOutAnim { to { opacity: 0; visibility: hidden; } }
+        @keyframes fadeInAnim { from { opacity: 0; } to { opacity: 1; } }
+        .hidden { display: none !important; }
+
+        /* =========================================
+           1. INTRO SCREEN STYLES
+        ========================================= */
+        #intro-screen {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 40px;
+            background: radial-gradient(circle at center, rgba(15,15,15,0.8) 0%, rgba(0,0,0,1) 100%);
+            z-index: 100;
+        }
+
+        /* Top HUD */
+        .intro-top {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            letter-spacing: 2px;
+            color: #aaa;
+        }
+        .intro-top .highlight { color: var(--red-main); }
+        .intro-top div { line-height: 1.8; }
+
+        /* Center Logo & Loading */
+        .intro-center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-top: -50px;
+        }
+        .intro-logo-icon {
+            font-size: 60px;
+            color: var(--red-main);
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px var(--red-glow);
+        }
+        .intro-title {
+            font-family: 'Cinzel', serif;
+            font-size: 70px;
+            letter-spacing: 15px;
+            margin-bottom: 5px;
+        }
+        .intro-title span { color: var(--red-main); }
+        .intro-subtitle {
+            font-size: 22px;
+            letter-spacing: 10px;
+            margin-bottom: 10px;
+        }
+        .intro-subtitle span { color: var(--red-main); }
+        .intro-tamil {
+            font-family: sans-serif;
+            font-size: 16px;
+            color: #ccc;
+            letter-spacing: 2px;
+            margin-bottom: 60px;
+        }
+
+        /* Loading Bar */
+        .loading-wrapper { width: 600px; text-align: center; position: relative; }
+        .loading-text { font-size: 16px; letter-spacing: 8px; margin-bottom: 10px; color: var(--red-main); }
+        .loading-bar-container {
+            width: 100%;
+            height: 12px;
+            background: #111;
+            border: 1px solid #333;
+            position: relative;
+            margin-bottom: 15px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.8);
+        }
+        .loading-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--red-main);
+            box-shadow: 0 0 15px var(--red-main);
+            transition: width 0.1s linear;
+        }
+        .loading-percent {
+            position: absolute;
+            right: -55px;
+            top: -5px;
+            font-size: 20px;
+            color: var(--red-main);
+            font-weight: bold;
+        }
+        .loading-status { font-size: 13px; letter-spacing: 3px; color: #888; }
+
+        /* Icon Row */
+        .intro-icons {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 60px;
+        }
+        .icon-box { text-align: center; color: #fff; width: 100px; }
+        .icon-box i {
+            font-size: 35px;
+            margin-bottom: 15px;
+            color: #ddd;
+            text-shadow: 0 0 15px rgba(255,255,255,0.2);
+            transition: 0.3s;
+        }
+        .icon-box h4 { font-size: 14px; letter-spacing: 2px; margin-bottom: 5px; }
+        .icon-box p { font-size: 11px; color: var(--red-main); letter-spacing: 1px; }
+
+        /* Bottom Footer */
+        .intro-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            font-size: 12px;
+            color: #666;
+            letter-spacing: 2px;
+        }
+        .intro-motto { font-size: 16px; letter-spacing: 8px; color: #aaa; text-align: center; width: 100%; position: absolute; left: 0; bottom: 40px; }
+        .intro-motto span { color: var(--red-main); margin: 0 10px; }
+
+        /* =========================================
+           2. AUTHENTICATION SCREEN STYLES
+        ========================================= */
+        #auth-screen {
+            width: 100%; height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 95vh;
+            padding: 0 5%;
+        }
+
+        /* Left Panel */
+        .left-panel { width: 300px; display: flex; flex-direction: column; gap: 20px; }
+        .welcome-box { background: var(--bg-dark); border-left: 3px solid var(--red-main); padding: 20px; box-shadow: -5px 0 15px rgba(0,0,0,0.5); }
+        .welcome-box h3 { color: var(--red-main); font-size: 16px; letter-spacing: 1px; }
+        .welcome-box h1 { font-family: 'Cinzel', serif; font-size: 32px; margin-bottom: 5px; }
+        .welcome-box p { color: var(--text-dim); font-size: 14px; line-height: 1.5; }
+        .feature-list { background: var(--bg-dark); padding: 20px; display: flex; flex-direction: column; gap: 15px; }
+        .feature { display: flex; align-items: center; gap: 15px; font-size: 16px; font-weight: 600; color: #ccc; transition: 0.3s; }
+        .feature i { color: var(--red-main); font-size: 18px; width: 20px; text-align: center; }
+        .tip-box { background: rgba(20, 0, 0, 0.8); border: 1px solid var(--red-main); padding: 15px; border-radius: 5px; }
+        .tip-box h4 { color: var(--red-main); margin-bottom: 5px; display: flex; align-items: center; gap: 10px;}
+        .tip-box p { font-size: 13px; color: #bbb; }
+
+        /* Center Panel */
+        .center-panel {
+            width: 500px;
+            background: var(--bg-dark);
+            border: 1px solid var(--red-main);
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 0 25px var(--red-glow), inset 0 0 15px rgba(196, 0, 29, 0.1);
+            position: relative;
+            backdrop-filter: blur(5px);
+        }
+        .center-header { text-align: center; margin-bottom: 30px; }
+        .center-header h1 { font-family: 'Cinzel', serif; font-size: 50px; text-shadow: 0 0 10px var(--red-glow); }
+        .center-header h3 { font-size: 16px; letter-spacing: 4px; margin-bottom: 10px; color: #ddd; }
+        .center-header p { color: var(--red-main); font-weight: 600; font-size: 18px; }
+
+        .form-title { text-align: center; font-size: 18px; letter-spacing: 2px; margin-bottom: 25px; display: flex; align-items: center; justify-content: center; gap: 15px; }
+        .form-title span { color: var(--red-main); }
+        .form-title::before, .form-title::after { content: ''; width: 30px; height: 1px; background: var(--red-main); }
+
+        .input-group {
+            background: var(--bg-input);
+            border: 1px solid var(--input-border, #333);
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            transition: 0.3s;
+        }
+        .input-group:focus-within { border-color: var(--red-main); box-shadow: 0 0 10px rgba(196,0,29,0.3); }
+        .input-group i { color: var(--red-main); font-size: 18px; width: 30px; }
+        .input-group input { background: none; border: none; outline: none; color: white; font-family: 'Rajdhani', sans-serif; font-size: 17px; font-weight: 600; width: 100%; }
+        .input-helper { color: #555; font-size: 13px; white-space: nowrap; }
+
+        .action-btn {
+            width: 100%;
+            background: linear-gradient(90deg, #8B0000, var(--red-main), #8B0000);
+            background-size: 200% auto;
+            border: 1px solid #ff3333;
+            color: white;
+            padding: 15px;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.5s;
+        }
+        .action-btn:hover { background-position: right center; box-shadow: 0 0 25px var(--red-main); }
+
+        .switch-link { text-align: center; margin-top: 20px; font-size: 16px; cursor: pointer; color: #aaa; transition: 0.3s; }
+        .switch-link span { color: var(--red-main); font-weight: bold; }
+        .switch-link:hover { color: #fff; }
+
+        /* Right Panel */
+        .right-panel { width: 300px; display: flex; flex-direction: column; gap: 20px; align-items: flex-end; text-align: right; }
+        .motto { font-family: 'Cinzel', serif; font-size: 38px; color: var(--red-main); line-height: 1.1; text-shadow: 0 0 15px rgba(196,0,29,0.5); }
+        .motto-dim { color: #555; }
+        .quote-box { background: var(--bg-dark); border-right: 3px solid var(--red-main); padding: 20px; text-align: center; margin-top: 250px; }
+        .quote-box i { color: var(--red-main); font-size: 24px; margin-bottom: 10px; }
+        .quote-box p { color: #ddd; font-size: 16px; margin-bottom: 10px; }
+        .quote-box span { color: var(--red-main); font-weight: 600; font-size: 14px; }
+
+        /* Footer */
+        .footer { height: 5vh; display: flex; justify-content: space-between; align-items: center; padding: 0 5%; background: rgba(0,0,0,0.8); border-top: 1px solid #222; color: #777; font-size: 14px; font-weight: 600; }
+        .footer div { display: flex; align-items: center; gap: 10px; }
+        .error-msg { color: #ff3333; text-align: center; margin-top: 10px; font-weight: bold; height: 20px;}
+    </style>
+</head>
+<body>
+
+    <!-- =========================================
+         1. INTRO SCREEN (LOADING)
+    ========================================= -->
+    <div id="intro-screen">
+        <div class="intro-top">
+            <div>
+                SA-MP 0.3.DL<br>
+                CONNECTING TO SERVER...
+            </div>
+            <div style="text-align: right;">
+                <span class="highlight">ONLINE</span><br>
+                PLAYERS <span class="highlight">124</span> / 500<br>
+                PING &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="highlight">46MS</span>
+            </div>
+        </div>
+
+        <div class="intro-center">
+            <i class="fa-solid fa-chess-rook intro-logo-icon"></i>
+            <div class="intro-title"><span>HELLS</span>GATE</div>
+            <div class="intro-subtitle">TAMIL <span>ROLEPLAY</span></div>
+            <div class="intro-tamil">♦ உங்கள் கதையின் தொடக்கம் இங்கே ♦</div>
+            
+            <div class="loading-wrapper">
+                <div class="loading-text">L O A D I N G</div>
+                <div class="loading-bar-container">
+                    <div class="loading-bar-fill" id="loading-bar"></div>
+                    <div class="loading-percent" id="loading-percent">0%</div>
+                </div>
+                <div class="loading-status" id="loading-status">INITIALIZING SYSTEM...</div>
+            </div>
+
+            <div class="intro-icons">
+                <div class="icon-box">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <h4>POLICE</h4>
+                    <p>PROTECT & SERVE</p>
+                </div>
+                <div class="icon-box">
+                    <i class="fa-solid fa-star-of-life"></i>
+                    <h4>EMS</h4>
+                    <p>SAVE LIVES</p>
+                </div>
+                <div class="icon-box">
+                    <i class="fa-solid fa-wrench"></i>
+                    <h4>MECHANIC</h4>
+                    <p>FIX & UPGRADE</p>
+                </div>
+                <div class="icon-box">
+                    <i class="fa-solid fa-taxi"></i>
+                    <h4>TAXI</h4>
+                    <p>DRIVE & EARN</p>
+                </div>
+                <div class="icon-box">
+                    <i class="fa-solid fa-briefcase"></i>
+                    <h4>BUSINESS</h4>
+                    <p>BUILD & GROW</p>
+                </div>
+                <div class="icon-box">
+                    <i class="fa-solid fa-user-ninja"></i>
+                    <h4>CRIMINAL</h4>
+                    <p>RISK IT ALL</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="intro-motto">
+            RESPECT <span>♦</span> LOYALTY <span>♦</span> HONOR
+        </div>
+
+        <div class="intro-bottom">
+            <div>SERVER VERSION v2.0</div>
+            <div>PREPARING YOUR EXPERIENCE...</div>
+        </div>
+    </div>
+
+
+    <!-- =========================================
+         2. AUTH SCREEN (LOGIN / REGISTER)
+    ========================================= -->
+    <div id="auth-screen" class="hidden">
+        <div class="container">
+            <!-- Left Panel -->
+            <div class="left-panel">
+                <div class="welcome-box">
+                    <h3>WELCOME TO</h3>
+                    <h1>HELLSGATE</h1>
+                    <h3 style="color:#777; margin-bottom:10px;">TAMIL ROLEPLAY</h3>
+                    <p>A Realistic Roleplay Experience in San Andreas Multiplayer. Create your account and become a part of our family.</p>
+                </div>
+                
+                <div class="feature-list">
+                    <div class="feature"><i class="fa-solid fa-user-shield"></i> REALISTIC ROLEPLAY</div>
+                    <div class="feature"><i class="fa-solid fa-briefcase"></i> CUSTOM JOBS</div>
+                    <div class="feature"><i class="fa-solid fa-house"></i> PLAYER OWNED</div>
+                    <div class="feature"><i class="fa-solid fa-users"></i> ACTIVE COMMUNITY</div>
+                    <div class="feature"><i class="fa-solid fa-rotate"></i> FREQUENT UPDATES</div>
+                </div>
+
+                <div class="tip-box">
+                    <h4><i class="fa-regular fa-lightbulb"></i> SERVER TIP</h4>
+                    <p>Respect everyone, follow the rules and enjoy the real roleplay experience.</p>
+                </div>
+            </div>
+
+            <!-- Center Panel -->
+            <div class="center-panel">
+                <div class="center-header">
+                    <h1>HELLSGATE</h1>
+                    <h3>TAMIL ROLEPLAY</h3>
+                    <p>"Naam vaazhvathu namma oorukkaaga"</p>
+                </div>
+
+                <!-- REGISTER FORM -->
+                <div id="form-register">
+                    <div class="form-title">CREATE YOUR <span>ACCOUNT</span></div>
+                    
+                    <div class="input-group">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="text" id="r_user" placeholder="Username" maxlength="20">
+                        <span class="input-helper">3-20 characters</span>
+                    </div>
+                    <div class="input-group">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="r_pass" placeholder="Password">
+                        <span class="input-helper">6-20 characters</span>
+                    </div>
+                    <div class="input-group">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="r_conf" placeholder="Confirm Password">
+                        <span class="input-helper">Re-type password</span>
+                    </div>
+                    <div class="input-group">
+                        <i class="fa-solid fa-envelope"></i>
+                        <input type="email" id="r_mail" placeholder="E-mail Address (Optional)">
+                        <span class="input-helper">Optional</span>
+                    </div>
+
+                    <div class="error-msg" id="r_error"></div>
+                    <button class="action-btn" onclick="submitRegister()">REGISTER</button>
+                    <div class="switch-link" onclick="toggleForm('login')">Already have an account? <span>LOGIN INSTEAD <i class="fa-solid fa-angle-right"></i></span></div>
+                </div>
+
+                <!-- LOGIN FORM -->
+                <div id="form-login" class="hidden">
+                    <div class="form-title">WELCOME <span>BACK</span></div>
+                    
+                    <div class="input-group">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="text" id="l_user" placeholder="Username" disabled>
+                    </div>
+                    <div class="input-group">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="l_pass" placeholder="Password">
+                    </div>
+
+                    <div class="error-msg" id="l_error"></div>
+                    <button class="action-btn" onclick="submitLogin()">LOGIN</button>
+                    <div class="switch-link" onclick="toggleForm('register')">DON'T HAVE AN ACCOUNT? <span>REGISTER NOW <i class="fa-solid fa-angle-right"></i></span></div>
+                </div>
+            </div>
+
+            <!-- Right Panel -->
+            <div class="right-panel">
+                <div class="motto">
+                    RESPECT<br>
+                    <span class="motto-dim">LOYALTY</span><br>
+                    HONOR
+                </div>
+                
+                <div class="quote-box">
+                    <i class="fa-solid fa-quote-left"></i>
+                    <p>Otrumai nam balam<br>Mariyathai nam adaiyalam<br>Nambikkai nam vetri</p>
+                    <span>- HELLSGATE FAMILY</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div><i class="fa-brands fa-discord"></i> DISCORD.GG/HELLSGATE</div>
+            <div><i class="fa-solid fa-globe"></i> WWW.HELLSGATE-RP.COM</div>
+            <div>&copy; 2026 HELLSGATE TAMIL ROLEPLAY</div>
+        </div>
+    </div>
+
+    <!-- =========================================
+         3. JAVASCRIPT LOGIC
+    ========================================= -->
+    <script>
+        // Data received from SA-MP Pawn script
+        let playerIsRegistered = false;
+        let playerName = "Player";
+
+        // --- INTRO ANIMATION LOGIC ---
+        const statuses = [
+            "INITIALIZING ENGINE...",
+            "LOADING UI ASSETS...",
+            "SYNCHRONIZING DATA...",
+            "PREPARING ACCOUNT SYSTEM...",
+            "ALMOST READY..."
+        ];
+
+        window.onload = function() {
+            startLoadingIntro();
+        };
+
+        function startLoadingIntro() {
+            let progress = 0;
+            let bar = document.getElementById('loading-bar');
+            let pct = document.getElementById('loading-percent');
+            let stat = document.getElementById('loading-status');
+            
+            let loadInterval = setInterval(() => {
+                // Increment randomly between 1 and 4 for realistic loading effect
+                progress += (Math.random() * 3) + 1;
+                
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(loadInterval);
+                    setTimeout(finishIntro, 500); // Small pause at 100%
+                }
+
+                // Update text based on progress
+                let statusIndex = Math.floor((progress / 100) * statuses.length);
+                if (statusIndex >= statuses.length) statusIndex = statuses.length - 1;
+                
+                bar.style.width = progress + '%';
+                pct.innerText = Math.floor(progress) + '%';
+                stat.innerText = statuses[statusIndex];
+                
+            }, 80); // Speed of the loading bar
+        }
+
+        function finishIntro() {
+            let introScreen = document.getElementById('intro-screen');
+            let authScreen = document.getElementById('auth-screen');
+            
+            // Apply fade out animation to intro
+            introScreen.classList.add('fade-out');
+            
+            setTimeout(() => {
+                introScreen.classList.add('hidden'); // Remove from view
+                authScreen.classList.remove('hidden'); // Show auth wrapper
+                authScreen.classList.add('fade-in'); // Fade it in
+                
+                // Show Login or Register based on what Pawn told us
+                if(playerIsRegistered) toggleForm('login');
+                else toggleForm('register');
+
+            }, 1000); // Wait for 1s CSS fade-out to finish
+        }
+
+        // --- AUTHENTICATION LOGIC ---
+        function toggleForm(type) {
+            document.getElementById('r_error').innerText = '';
+            document.getElementById('l_error').innerText = '';
+            if(type === 'login') {
+                document.getElementById('form-register').classList.add('hidden');
+                document.getElementById('form-login').classList.remove('hidden');
+            } else {
+                document.getElementById('form-login').classList.add('hidden');
+                document.getElementById('form-register').classList.remove('hidden');
+            }
+        }
+
+        // Called automatically by the Pawn Script when CEF loads
+        function SetPlayerName(name, isRegisteredFlag) {
+            playerName = name;
+            playerIsRegistered = (isRegisteredFlag === 1);
+            
+            document.getElementById('r_user').value = playerName;
+            document.getElementById('r_user').disabled = true; // Lock username
+            document.getElementById('l_user').value = playerName;
+        }
+
+        function ShowError(type, message) {
+            if(type === 1) document.getElementById('r_error').innerText = message;
+            else document.getElementById('l_error').innerText = message;
+        }
+
+        function submitRegister() {
+            let user = document.getElementById('r_user').value;
+            let pass = document.getElementById('r_pass').value;
+            let conf = document.getElementById('r_conf').value;
+            let mail = document.getElementById('r_mail').value;
+
+            if(pass.length < 6) return ShowError(1, "Password must be at least 6 characters.");
+            if(pass !== conf) return ShowError(1, "Passwords do not match.");
+
+            if(typeof cef !== 'undefined') {
+                cef.emit("CEF_OnRegister", user, pass, mail);
+            } else {
+                console.log("Mock Register Triggered");
+            }
+        }
+
+        function submitLogin() {
+            let pass = document.getElementById('l_pass').value;
+            if(pass.length < 1) return ShowError(2, "Please enter your password.");
+
+            if(typeof cef !== 'undefined') {
+                cef.emit("CEF_OnLogin", pass);
+            } else {
+                console.log("Mock Login Triggered");
+            }
+        }
+    </script>
+</body>
+</html>
